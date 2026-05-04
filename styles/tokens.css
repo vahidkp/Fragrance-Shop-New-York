@@ -1,0 +1,37 @@
+:root {
+  /* Lavender scale */
+  --lav-900: #3D2B6B;
+  --lav-800: #4F3A85;
+  --lav-700: #6B4FA0;
+  --lav-600: #7E63B2;
+  --lav-500: #9B7FCC;
+  --lav-400: #B09AD9;
+  --lav-300: #C4B5E8;
+  --lav-200: #D5C9F0;
+  --lav-100: #EDE8F7;
+  --lav-50:  #F5F0FC;
+
+  /* Warm neutrals */
+  --cream:   #FAF7F2;
+  --warm:    #F3EEE7;
+  --stone:   #8B8070;
+
+  /* Text */
+  --charcoal: #2D2D2D;
+  --mid:      #555555;
+  --light:    #888888;
+
+  /* Accents */
+  --botanical: #7D9B6A;
+  --gold:      #C9A96E;
+
+  /* Semantic */
+  --bg-primary:   var(--cream);
+  --bg-secondary: var(--warm);
+  --bg-accent:    var(--lav-100);
+  --bg-dark:      var(--lav-900);
+  --text-primary: var(--charcoal);
+  --cta-bg:       var(--lav-700);
+  --cta-text:     #FFFFFF;
+  --border:       var(--lav-200);
+}
