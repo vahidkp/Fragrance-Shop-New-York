@@ -35,8 +35,18 @@ export function FilterBar({
   return (
     <div className="sticky top-[76px] z-30 bg-cream/95 backdrop-blur-md border-b border-lav-100 py-4">
       <div className="container-fsny">
-        <div className="flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2 overflow-x-auto scrollbar-hide -mx-2 px-2">
+        {/* Row 1: count + categories */}
+        <div className="flex items-center gap-6 min-w-0">
+          <div className="hidden md:flex flex-col shrink-0">
+            <span className="font-label text-[8px] tracking-[0.4em] uppercase text-stone/60 mb-0.5">Showing</span>
+            <span className="font-label text-[11px] tracking-[0.2em] uppercase text-charcoal font-medium">
+              {count} <span className="text-[10px] text-stone font-normal">Items</span>
+            </span>
+          </div>
+
+          <div className="hidden md:block w-px h-8 bg-lav-200 shrink-0" />
+
+          <div className="flex items-center gap-2 overflow-x-auto scrollbar-hide -mx-2 px-2 py-1">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat.id}
@@ -50,22 +60,25 @@ export function FilterBar({
               </button>
             ))}
           </div>
-          <div className="flex items-center gap-3 shrink-0">
-            <span className="hidden md:inline font-label text-[10px] tracking-[0.25em] uppercase text-stone">
-              {count} items
-            </span>
-            <select
-              value={sort}
-              onChange={(e) => onSort(e.target.value)}
-              className="font-label text-[10px] tracking-[0.2em] uppercase text-charcoal bg-cream border border-lav-200 rounded-full px-4 py-2.5 hover:border-lav-500 cursor-pointer focus:outline-none"
-            >
-              {SORT_OPTIONS.map((s) => (
-                <option key={s.value} value={s.value}>
-                  Sort: {s.label}
-                </option>
-              ))}
-            </select>
-          </div>
+        </div>
+
+        {/* Row 2: sort below filters */}
+        <div className="flex items-center justify-between gap-4 mt-3 pt-3 border-t border-lav-100">
+          <span className="font-label text-[10px] tracking-[0.25em] uppercase text-stone md:hidden">
+            {count} Items
+          </span>
+          <span className="hidden md:block" aria-hidden />
+          <select
+            value={sort}
+            onChange={(e) => onSort(e.target.value)}
+            className="font-label text-[10px] tracking-[0.2em] uppercase text-charcoal bg-cream border border-lav-200 rounded-full px-4 py-2.5 hover:border-lav-500 cursor-pointer focus:outline-none"
+          >
+            {SORT_OPTIONS.map((s) => (
+              <option key={s.value} value={s.value}>
+                Sort: {s.label}
+              </option>
+            ))}
+          </select>
         </div>
       </div>
     </div>

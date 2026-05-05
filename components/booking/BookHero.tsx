@@ -43,7 +43,7 @@ export function BookHero() {
           <AnimateOnScroll delay={0.2} className="relative">
             <div className="relative h-[360px] lg:h-[460px]">
               <Image
-                src="https://images.unsplash.com/photo-1547887537-6158d64c35b3?w=1000&q=85&auto=format"
+                src="/images/booking-hero.png"
                 alt="Custom perfume blending in progress"
                 fill
                 priority

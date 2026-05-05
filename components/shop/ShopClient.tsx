@@ -1,9 +1,8 @@
 'use client'
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
-import { PRODUCTS, type Product } from '@/lib/data/products'
+import { PRODUCTS } from '@/lib/data/products'
 import { ProductCard } from './ProductCard'
-import { ScentDrawer } from './ScentDrawer'
 import { FilterBar } from './FilterBar'
 import { ArrowRight } from '@/components/ui/Icons'
 import { BotanicalSprig } from '@/components/ui/BotanicalSprig'
@@ -12,7 +11,6 @@ import { AnimateOnScroll } from '@/components/ui/AnimateOnScroll'
 export function ShopClient() {
   const [active, setActive] = useState('all')
   const [sort, setSort] = useState('popular')
-  const [drawer, setDrawer] = useState<Product | null>(null)
 
   const products = useMemo(() => {
     let list = active === 'all' ? PRODUCTS : PRODUCTS.filter((p) => p.category === active)
@@ -96,8 +94,8 @@ export function ShopClient() {
           ) : (
             <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 lg:gap-6">
               {products.map((p, i) => (
-                <AnimateOnScroll key={p.id} delay={(i % 4) * 0.05}>
-                  <ProductCard product={p} onQuickView={setDrawer} />
+                <AnimateOnScroll key={p.id} delay={(i % 4) * 0.05} className="h-full">
+                  <ProductCard product={p} />
                 </AnimateOnScroll>
               ))}
 
@@ -131,8 +129,6 @@ export function ShopClient() {
           )}
         </div>
       </section>
-
-      <ScentDrawer product={drawer} isOpen={!!drawer} onClose={() => setDrawer(null)} />
     </>
   )
 }

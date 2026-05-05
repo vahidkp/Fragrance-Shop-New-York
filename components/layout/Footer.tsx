@@ -1,5 +1,43 @@
 import Link from 'next/link'
 
+const SOCIALS: Array<{ name: string; href: string; path: React.ReactNode }> = [
+  {
+    name: 'Instagram',
+    href: 'https://instagram.com/fragranceshopny',
+    path: (
+      <>
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+      </>
+    ),
+  },
+  {
+    name: 'TikTok',
+    href: 'https://tiktok.com/@fragranceshopny',
+    path: (
+      <path d="M14 4v9.5a3.5 3.5 0 1 1-3.5-3.5M14 4c.4 2.4 2.1 4.2 4.5 4.5M14 4h2" />
+    ),
+  },
+  {
+    name: 'Facebook',
+    href: 'https://facebook.com/fragranceshopny',
+    path: (
+      <path d="M14 8h2V5h-2.5a2.5 2.5 0 0 0-2.5 2.5V10H9v3h2v8h3v-8h2.4l.6-3H14V8.2c0-.1.1-.2.2-.2H14Z" />
+    ),
+  },
+  {
+    name: 'Pinterest',
+    href: 'https://pinterest.com/fragranceshopny',
+    path: (
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <path d="M11 21c-.4-1.2-.5-2 0-3.5l1.2-4M9.5 10.5c0-2 1.5-3.5 3.5-3.5s3.5 1.3 3.5 3.5-1.5 4-3.5 4c-1 0-1.8-.6-1.8-1.5" />
+      </>
+    ),
+  },
+]
+
 export function Footer() {
   return (
     <footer className="relative bg-cream overflow-hidden border-t border-lav-100">
@@ -55,6 +93,33 @@ export function Footer() {
               </Link>
             ))}
           </nav>
+
+          {/* Social icons */}
+          <div className="mt-10 flex items-center justify-center gap-3">
+            {SOCIALS.map((s) => (
+              <a
+                key={s.name}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Fragrance Shop New York on ${s.name}`}
+                className="group w-11 h-11 flex items-center justify-center rounded-full border border-lav-200 bg-cream text-lav-700 hover:bg-lav-700 hover:text-cream hover:border-lav-700 transition-colors"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="w-[18px] h-[18px]"
+                  aria-hidden
+                >
+                  {s.path}
+                </svg>
+              </a>
+            ))}
+          </div>
         </div>
       </div>
 
